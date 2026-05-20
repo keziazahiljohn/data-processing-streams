@@ -1,6 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.streams;
 
-import com.pluralsight.loops.Person;
+import com.pluralsight.Person;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,22 +70,18 @@ public class Program {
     }
 
     private static int findOldestAge(List<Person> people) {
-        int maxAge = Integer.MIN_VALUE;
-        for (Person person : people) {
-            if (person.getAge() > maxAge) {
-                maxAge = person.getAge();
-            }
-        }
+        List<Integer> sortedAges = people.stream()
+                .map(Person::getAge)
+                .sorted().toList();
+        int maxAge = sortedAges.get(sortedAges.size() - 1);
         return maxAge;
     }
 
     private static int findYoungestAge(List<Person> people) {
-        int minAge = Integer.MAX_VALUE;
-        for (Person person : people) {
-            if (person.getAge() < minAge) {
-                minAge = person.getAge();
-            }
-        }
+        List<Integer> ages = people.stream()
+                .map(Person::getAge)
+                .sorted().toList();
+        int minAge = ages.get(0);
         return minAge;
     }
 }
